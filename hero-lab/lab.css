@@ -40,7 +40,7 @@ h1.lab-h1{margin:14px 0 10px;font-size:clamp(34px,10.5vw,60px);line-height:1.06;
 .hvA-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
 .hvA::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
   background:linear-gradient(180deg,rgba(7,30,48,.62) 0%,rgba(7,30,48,.12) 30%,rgba(7,30,48,.72) 64%,#071E30 100%)}
-.caustics{position:absolute;inset:-25%;z-index:-1;pointer-events:none;opacity:.55;mix-blend-mode:screen;
+.caustics{position:absolute;inset:-25%;z-index:-1;pointer-events:none;opacity:.72;mix-blend-mode:screen;
   filter:blur(16px);animation:drift 19s ease-in-out infinite alternate;
   background:
     radial-gradient(58% 38% at 32% 32%,rgba(95,216,236,.6),transparent 62%),
