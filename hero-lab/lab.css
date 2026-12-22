@@ -120,8 +120,8 @@ h1.lab-h1{margin:14px 0 10px;font-size:clamp(34px,10.5vw,60px);line-height:1.06;
   .caustics,.chip,.strip-track,.ticker-track{animation:none}
 }
 
-.hvC-stats{display:flex;gap:10px;margin-block-start:20px}
-.hvC-stats div{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 15px;border-radius:16px;
+.hvC-stats{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:9px;margin-block-start:22px}
+.hvC-stats div{display:flex;flex-direction:column;align-items:center;gap:0;min-width:96px;padding:9px 13px;border-radius:16px;
   background:rgba(9,36,55,.45);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(9px)}
 .hvC-stats b{font-size:18px;font-weight:900;color:var(--turq-soft);line-height:1.2}
 .hvC-stats span{font-size:11px;color:rgba(255,255,255,.78)}
