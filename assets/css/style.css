@@ -681,3 +681,10 @@ video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
   .hero-bg--water .w2{animation-duration:28s}
   .hero-bg--water .bubble{animation-duration:16s}
 }
+
+/* ---------- hero: soft moving light from the top ---------- */
+.hero-bg--water .sun-ray{position:absolute;top:-6%;left:-20%;width:140%;height:86%;z-index:2;pointer-events:none;
+  transform-origin:50% 0;
+  background:radial-gradient(ellipse 42% 88% at 50% 0%,rgba(170,238,255,.40) 0%,rgba(0,180,216,.15) 45%,rgba(10,42,67,0) 78%);
+  mix-blend-mode:screen;opacity:.8;filter:blur(2px);will-change:transform,opacity}
+.hero-bg--water .bubble{z-index:3}
