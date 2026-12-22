@@ -701,3 +701,11 @@ video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
     radial-gradient(circle at 50% 50%, rgba(190,240,255,.03) 0%, rgba(190,240,255,.05) 62%, rgba(170,235,255,.10) 84%, rgba(215,248,255,.30) 97%, rgba(215,248,255,0) 100%);
   border:1px solid rgba(205,245,255,.5);
   box-shadow:inset 0 0 4px rgba(160,235,255,.22), 0 0 5px rgba(120,225,250,.16)}
+
+/* slightly clearer rim + highlight so the bubbles read on the dark water */
+.hero-bg--water .bubble{
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255,255,255,.95) 0%, rgba(255,255,255,.35) 9%, rgba(255,255,255,0) 18%),
+    radial-gradient(circle at 50% 50%, rgba(190,240,255,.02) 0%, rgba(190,240,255,.05) 62%, rgba(175,236,255,.12) 84%, rgba(220,249,255,.34) 97%, rgba(220,249,255,0) 100%);
+  border:1px solid rgba(212,247,255,.62);
+  box-shadow:inset 0 0 5px rgba(170,238,255,.26), 0 0 6px rgba(130,228,250,.2)}
