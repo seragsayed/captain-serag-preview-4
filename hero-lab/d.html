@@ -17,18 +17,20 @@
   background:radial-gradient(60% 55% at 50% 50%,rgba(95,216,236,.20),rgba(0,180,216,.07) 46%,transparent 72%);
   pointer-events:none}
 
-/* lane field */
+/* lane field: thin vertical lane ropes with small dashes drifting up */
 .hvD-lanes{position:absolute;inset:0;z-index:-2;display:flex;pointer-events:none}
-.hvD-lane{position:relative;flex:1 1 0;border-inline-end:1px solid rgba(95,216,236,.16)}
-.hvD-lane:last-child{border-inline-end:0}
-.hvD-lane::after{content:"";position:absolute;inset:0;
-  background:repeating-linear-gradient(to bottom,rgba(160,235,255,.30) 0 14px,rgba(160,235,255,0) 14px 88px);
-  background-position:0 0;animation:laneFlow 24s linear infinite;opacity:.55}
-.hvD-lane:nth-child(2)::after{animation-duration:29s;opacity:.4}
-.hvD-lane:nth-child(3)::after{animation-duration:21s;opacity:.62}
-.hvD-lane:nth-child(4)::after{animation-duration:33s;opacity:.38}
-.hvD-lane:nth-child(5)::after{animation-duration:26s;opacity:.5}
-@keyframes laneFlow{from{background-position-y:0}to{background-position-y:-88px}}
+.hvD-lane{position:relative;flex:1 1 0}
+.hvD-lane:nth-child(odd){background:rgba(255,255,255,.016)}
+.hvD-lane::before{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:1px;
+  background:rgba(95,216,236,.15)}
+.hvD-lane:last-child::before{display:none}
+.hvD-lane::after{content:"";position:absolute;inset-block:0;inset-inline-end:0;width:2px;
+  background:repeating-linear-gradient(to bottom,rgba(180,240,255,.42) 0 9px,rgba(180,240,255,0) 9px 56px);
+  animation:laneFlow 24s linear infinite;opacity:.75}
+.hvD-lane:nth-child(2)::after{animation-duration:31s;opacity:.55}
+.hvD-lane:nth-child(3)::after{animation-duration:20s;opacity:.9}
+.hvD-lane:nth-child(4)::after{animation-duration:35s;opacity:.5}
+@keyframes laneFlow{from{background-position-y:0}to{background-position-y:-56px}}
 
 /* a single rope line that carries a slow sheen */
 .hvD-sheen{position:absolute;inset:0;z-index:-1;pointer-events:none;
