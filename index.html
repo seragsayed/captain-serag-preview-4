@@ -15,7 +15,7 @@
 <link rel="preload" href="assets/img/hero-side.webp" as="image" media="(min-width:641px)">
 <link rel="preload" href="assets/img/hero-tall.webp" as="image" media="(max-width:860px)">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/style.css?v=20261222-29">
+<link rel="stylesheet" href="assets/css/style.css?v=20261222-30">
 <script>document.documentElement.classList.add('js');</script>
 <link rel="alternate" hreflang="ar" href="index.html">
 <link rel="alternate" hreflang="en" href="en.html">
@@ -58,13 +58,17 @@
 <!-- ============ HERO ============ -->
 <main id="top">
 <section class="hero" id="hero">
-  <div class="hero-bg">
-    <picture>
-      <source media="(max-width:860px)" srcset="assets/img/hero-tall.webp" type="image/webp">
-      <source media="(max-width:860px)" srcset="assets/img/hero-tall.jpg">
-      <source srcset="assets/img/hero-side.webp" type="image/webp">
-      <img src="assets/img/hero-side.jpg" alt="كابتن سراج واقف على حافة المسبح، ساعة توقيت في رقبته وكليب بورد في إيده" fetchpriority="high">
-    </picture>
+  <div class="hero-bg hero-bg--water" aria-hidden="true">
+    <span class="water-layer w1"></span>
+    <span class="water-layer w2"></span>
+    <span class="bubble" style="--x:8%;--s:9px;--d:19s;--dl:0s"></span>
+    <span class="bubble" style="--x:19%;--s:5px;--d:24s;--dl:3s"></span>
+    <span class="bubble" style="--x:31%;--s:12px;--d:27s;--dl:7s"></span>
+    <span class="bubble" style="--x:44%;--s:6px;--d:21s;--dl:1.5s"></span>
+    <span class="bubble" style="--x:56%;--s:8px;--d:26s;--dl:9s"></span>
+    <span class="bubble" style="--x:68%;--s:5px;--d:23s;--dl:5s"></span>
+    <span class="bubble" style="--x:79%;--s:11px;--d:29s;--dl:11s"></span>
+    <span class="bubble" style="--x:90%;--s:7px;--d:20s;--dl:6s"></span>
   </div>
   <div class="wrap">
     <div class="hero-copy">
