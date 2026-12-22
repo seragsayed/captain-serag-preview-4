@@ -1,0 +1,121 @@
+:root{
+  --deep:#0A2A43;--deep-2:#0C3350;--deep-3:#071E30;--turq:#00B4D8;--turq-soft:#5FD8EC;
+  --white:#fff;--muted:rgba(255,255,255,.72);--line:rgba(255,255,255,.16);
+  --radius:26px;--ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body.lab{
+  background:var(--deep);color:#fff;font-family:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+  line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+.lab-top{position:absolute;inset-block-start:0;inset-inline:0;z-index:9;display:flex;align-items:center;
+  justify-content:space-between;padding:14px 18px}
+.lab-brand{display:flex;align-items:center;gap:9px;font-weight:700;font-size:15px;letter-spacing:.2px}
+.lab-brand .mk{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.4);
+  display:grid;place-items:center;background:rgba(255,255,255,.06)}
+.lab-brand .mk svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:1.8}
+.lab-lang{border:0;cursor:pointer;background:var(--turq);color:#04222F;font-weight:700;font-size:13px;
+  padding:9px 15px;border-radius:999px;display:inline-flex;align-items:center;gap:7px;font-family:inherit}
+.lab-lang svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:999px;
+  font-weight:700;font-size:15px;transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.btn-primary{background:var(--turq);color:#04222F;box-shadow:0 16px 34px rgba(0,180,216,.34)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 22px 44px rgba(0,180,216,.44)}
+.btn svg{width:19px;height:19px;flex:0 0 auto}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;letter-spacing:.4px;
+  color:var(--turq-soft);background:rgba(0,180,216,.13);border:1px solid rgba(0,180,216,.34);
+  padding:6px 13px;border-radius:999px}
+h1.lab-h1{margin:14px 0 10px;font-size:clamp(34px,10.5vw,60px);line-height:1.06;font-weight:900;letter-spacing:-.5px}
+.lab-sub{margin:0 0 22px;color:var(--muted);font-size:15.5px;max-width:34ch}
+
+/* ============ A · عمق المية ============ */
+.hvA{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;
+  overflow:hidden;isolation:isolate;padding-block-end:34px}
+.hvA-photo{position:absolute;inset:0;z-index:-3}
+.hvA-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.hvA::after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,30,48,.62) 0%,rgba(7,30,48,.12) 30%,rgba(7,30,48,.72) 64%,#071E30 100%)}
+.caustics{position:absolute;inset:-25%;z-index:-1;pointer-events:none;opacity:.55;mix-blend-mode:screen;
+  filter:blur(16px);animation:drift 19s ease-in-out infinite alternate;
+  background:
+    radial-gradient(58% 38% at 32% 32%,rgba(95,216,236,.6),transparent 62%),
+    radial-gradient(44% 32% at 70% 56%,rgba(0,180,216,.5),transparent 66%),
+    radial-gradient(48% 28% at 46% 82%,rgba(255,255,255,.24),transparent 72%)}
+.caustics.c2{opacity:.34;animation-duration:27s;animation-direction:alternate-reverse;filter:blur(22px);
+  background:
+    radial-gradient(38% 28% at 66% 20%,rgba(255,255,255,.4),transparent 62%),
+    radial-gradient(54% 40% at 24% 70%,rgba(0,180,216,.55),transparent 66%)}
+@keyframes drift{0%{transform:translate3d(-3%,2%,0) scale(1.04) rotate(0)}
+  100%{transform:translate3d(3%,-3%,0) scale(1.16) rotate(6deg)}}
+.hvA-copy{position:relative;padding-inline:22px;max-width:560px}
+.hvA-copy h1{color:#fff;text-shadow:0 8px 30px rgba(0,0,0,.35)}
+.chips{display:flex;gap:9px;margin-block-start:20px;padding-inline:22px;flex-wrap:wrap}
+.chip{display:flex;flex-direction:column;gap:1px;padding:9px 14px;border-radius:16px;
+  background:rgba(9,36,55,.42);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(9px);
+  animation:float 6.5s ease-in-out infinite}
+.chip:nth-child(2){animation-delay:-2.1s}
+.chip:nth-child(3){animation-delay:-4.2s}
+.chip b{font-size:19px;font-weight:900;color:var(--turq-soft);line-height:1.2}
+.chip span{font-size:11.5px;color:rgba(255,255,255,.8)}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+
+/* ============ B · كارت المدرب ============ */
+.hvB{position:relative;min-height:100svh;padding:74px 20px 30px;
+  background:radial-gradient(120% 70% at 78% 8%,#12405f 0%,#0A2A43 46%,#071E30 100%);overflow:hidden}
+.hvB-copy{max-width:520px}
+.hvB-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-block-start:22px}
+.coach-card{margin:0;position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);
+  box-shadow:0 22px 50px rgba(0,0,0,.34);aspect-ratio:5/4}
+.coach-card img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.coach-card figcaption{position:absolute;inset-block-end:0;inset-inline:0;padding:14px 16px;
+  background:linear-gradient(to top,rgba(6,26,40,.92),rgba(6,26,40,0));font-size:13px;font-weight:600}
+.coach-card figcaption small{display:block;font-weight:400;color:rgba(255,255,255,.66);font-size:11.5px}
+.strip{position:relative;height:190px;overflow:hidden;border-radius:22px;
+  mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent);
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}
+.strip-track{display:flex;flex-direction:column;gap:12px;animation:roll 16s linear infinite}
+.strip:hover .strip-track{animation-play-state:paused}
+@keyframes roll{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.work{display:flex;align-items:center;gap:12px;padding:11px;border-radius:18px;
+  background:rgba(255,255,255,.07);border:1px solid var(--line)}
+.work img{width:58px;height:70px;object-fit:cover;border-radius:12px;flex:0 0 auto}
+.work .t{font-size:13px;font-weight:700;line-height:1.35}
+.work .s{font-size:11px;color:rgba(255,255,255,.6);font-weight:400}
+
+/* ============ C · مشهد الحوض ============ */
+.hvC{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
+  overflow:hidden;isolation:isolate;padding-block-start:78px;padding-block-end:0}
+.hvC-bg{position:absolute;inset:0;z-index:-3}
+.hvC-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:saturate(1.05)}
+.hvC::after{content:"";position:absolute;inset:0;z-index:-2;
+  background:linear-gradient(180deg,rgba(7,30,48,.78) 0%,rgba(7,30,48,.34) 38%,rgba(7,30,48,.86) 78%,#071E30 100%)}
+.hvC-inner{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding-inline:22px;gap:2px}
+.hvC-portrait{width:150px;height:150px;border-radius:50%;overflow:hidden;margin-block-end:14px;
+  border:2px solid rgba(95,216,236,.55);box-shadow:0 0 0 10px rgba(0,180,216,.1),0 24px 50px rgba(0,0,0,.4)}
+.hvC-portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.hvC-inner h1{font-size:clamp(32px,9.5vw,54px);margin:8px 0 6px;font-weight:900;letter-spacing:-.5px}
+.hvC-inner .lab-sub{max-width:30ch;margin-inline:auto}
+.ticker{position:relative;margin-block-start:26px;border-block:1px solid rgba(255,255,255,.14);
+  background:rgba(6,26,40,.55);backdrop-filter:blur(8px);overflow:hidden;padding:12px 0}
+.ticker-track{display:flex;gap:26px;width:max-content;animation:slide 26s linear infinite}
+.ticker-track span{font-size:12.5px;font-weight:600;color:rgba(255,255,255,.82);white-space:nowrap;
+  display:inline-flex;align-items:center;gap:26px}
+.ticker-track span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--turq);opacity:.85}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+@media (min-width:760px){
+  .hvB{padding:96px 44px 44px}
+  .hvB-grid{grid-template-columns:1.05fr .95fr;gap:22px;align-items:start}
+  .coach-card{aspect-ratio:4/5}
+  .strip{height:360px}
+  .hvA-copy,.chips{padding-inline:44px}
+}
+@media (prefers-reduced-motion:reduce){
+  .caustics,.chip,.strip-track,.ticker-track{animation:none}
+}

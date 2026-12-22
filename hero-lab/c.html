@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+<title>فكرة ج — مشهد الحوض</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="lab.css">
+</head>
+<body class="lab">
+<header class="lab-top">
+  <span class="lab-brand">
+    <span class="mk"><svg viewBox="0 0 24 24"><path d="M2 15c2.2 0 2.2 2 4.4 2s2.2-2 4.4-2 2.2 2 4.4 2 2.2-2 4.4-2"/><path d="M2 19c2.2 0 2.2 2 4.4 2s2.2-2 4.4-2 2.2 2 4.4 2 2.2-2 4.4-2"/><path d="M12 3.5 15 9H9l3-5.5Z"/></svg></span>
+    <span data-ar="كابتن سراج" data-en="Captain Serag">كابتن سراج</span>
+  </span>
+  <button class="lab-lang" id="langBtn" type="button">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>
+    <span id="langTxt">EN</span>
+  </button>
+</header>
+
+<section class="hvC">
+  <div class="hvC-bg"><img src="../assets/img/water-card.jpg" alt=""></div>
+
+  <div class="hvC-inner">
+    <div class="hvC-portrait"><img src="../assets/img/portrait-serag.jpg" alt="كابتن سراج"></div>
+    <span class="kicker" data-ar="مدرب سباحة معتمد · الكويت" data-en="Certified swimming coach · Kuwait">مدرب سباحة معتمد · الكويت</span>
+    <h1 data-ar="كابتن سراج" data-en="Captain Serag">كابتن سراج</h1>
+    <p class="lab-sub" data-ar="براعم، فرق قطاع البطولة، كبار، وتصحيح تكنيك — من ٤ سنوات وطالع." data-en="Kids, competitive squads, adults, stroke correction — ages 4 and up.">براعم، فرق قطاع البطولة، كبار، وتصحيح تكنيك — من ٤ سنوات وطالع.</p>
+    <a class="btn btn-primary" href="https://wa.me/201055937072?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AD%D8%B5%D8%A9%20%D8%B3%D8%A8%D8%A7%D8%AD%D8%A9" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z"/></svg>
+      <span data-ar="احجز حصة على واتساب" data-en="Book a session on WhatsApp">احجز حصة على واتساب</span>
+    </a>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span data-ar="معتمد من الاتحاد الدولي للغوص والإنقاذ" data-en="International Diving & Rescue Federation">معتمد من الاتحاد الدولي للغوص والإنقاذ</span>
+      <span data-ar="٧ سنين تدريب" data-en="7 years coaching">٧ سنين تدريب</span>
+      <span data-ar="النادي الأهلي المصري" data-en="Al Ahly Egyptian Club">النادي الأهلي المصري</span>
+      <span data-ar="أكاديمية تايتنز · الكويت" data-en="Titans Academy · Kuwait">أكاديمية تايتنز · الكويت</span>
+      <span data-ar="أكاديمية مانشستر الكويتية" data-en="Manchester Kuwait Academy">أكاديمية مانشستر الكويتية</span>
+      <span data-ar="٧ شهادات معتمدة" data-en="7 certificates">٧ شهادات معتمدة</span>
+      <span data-ar="معتمد من الاتحاد الدولي للغوص والإنقاذ" data-en="International Diving & Rescue Federation">معتمد من الاتحاد الدولي للغوص والإنقاذ</span>
+      <span data-ar="٧ سنين تدريب" data-en="7 years coaching">٧ سنين تدريب</span>
+      <span data-ar="النادي الأهلي المصري" data-en="Al Ahly Egyptian Club">النادي الأهلي المصري</span>
+      <span data-ar="أكاديمية تايتنز · الكويت" data-en="Titans Academy · Kuwait">أكاديمية تايتنز · الكويت</span>
+      <span data-ar="أكاديمية مانشستر الكويتية" data-en="Manchester Kuwait Academy">أكاديمية مانشستر الكويتية</span>
+      <span data-ar="٧ شهادات معتمدة" data-en="7 certificates">٧ شهادات معتمدة</span>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var en=false, btn=document.getElementById('langBtn'), txt=document.getElementById('langTxt');
+  btn.addEventListener('click',function(){
+    en=!en;
+    document.documentElement.lang = en?'en':'ar';
+    document.documentElement.dir = en?'ltr':'rtl';
+    document.querySelectorAll('[data-ar]').forEach(function(el){
+      el.textContent = el.getAttribute(en?'data-en':'data-ar');
+    });
+    txt.textContent = en?'عربي':'EN';
+  });
+})();
+</script>
+</body>
+</html>
