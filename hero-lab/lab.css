@@ -88,8 +88,8 @@ h1.lab-h1{margin:14px 0 10px;font-size:clamp(34px,10.5vw,60px);line-height:1.06;
 .work .s{font-size:11px;color:rgba(255,255,255,.6);font-weight:400}
 
 /* ============ C · مشهد الحوض ============ */
-.hvC{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;
-  overflow:hidden;isolation:isolate;padding-block-start:78px;padding-block-end:0}
+.hvC{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  overflow:hidden;isolation:isolate;padding-block:78px 0}
 .hvC-bg{position:absolute;inset:0;z-index:-3}
 .hvC-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:saturate(1.05)}
 .hvC::after{content:"";position:absolute;inset:0;z-index:-2;
@@ -119,3 +119,10 @@ h1.lab-h1{margin:14px 0 10px;font-size:clamp(34px,10.5vw,60px);line-height:1.06;
 @media (prefers-reduced-motion:reduce){
   .caustics,.chip,.strip-track,.ticker-track{animation:none}
 }
+
+.hvC-stats{display:flex;gap:10px;margin-block-start:20px}
+.hvC-stats div{display:flex;flex-direction:column;align-items:center;gap:1px;padding:9px 15px;border-radius:16px;
+  background:rgba(9,36,55,.45);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(9px)}
+.hvC-stats b{font-size:18px;font-weight:900;color:var(--turq-soft);line-height:1.2}
+.hvC-stats span{font-size:11px;color:rgba(255,255,255,.78)}
+.hvC .ticker{margin-block-start:26px}
