@@ -48,8 +48,12 @@
     var vh = window.innerHeight || 800;
     layerState.forEach(function (s) {
       var w = s.el.offsetWidth || window.innerWidth * 1.2;
-      s.tile = w * (natH / natW);
-      if (!s.tile || !isFinite(s.tile)) s.tile = vh * 2;
+      // one half of the mirrored tile fills exactly one screen height, so the
+      // texture keeps the same scale it had before (full photo, not zoomed)
+      var renderedW = natW * 2 * vh / natH;
+      if (!renderedW || !isFinite(renderedW)) renderedW = w;
+      s.el.style.backgroundSize = (renderedW / w * 100).toFixed(2) + '% auto';
+      s.tile = renderedW * (natH / natW);           // = 2 * vh
       s.el.style.height = Math.round(vh + s.tile + 40) + 'px';
       s.off = s.off % s.tile;
     });
