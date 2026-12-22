@@ -688,3 +688,8 @@ video{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
   background:radial-gradient(ellipse 42% 88% at 50% 0%,rgba(170,238,255,.40) 0%,rgba(0,180,216,.15) 45%,rgba(10,42,67,0) 78%);
   mix-blend-mode:screen;opacity:.8;filter:blur(2px);will-change:transform,opacity}
 .hero-bg--water .bubble{z-index:3}
+
+/* ---------- hero water: one direction only, straight up (seamless vertical tile) ---------- */
+.hero-bg--water .water-layer{inset:0 -10% auto -10%;height:140%;
+  background:url(../img/water-seamless.jpg) center top/100% auto repeat-y;
+  -webkit-mask-image:none;mask-image:none;will-change:transform}

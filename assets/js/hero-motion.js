@@ -2,8 +2,16 @@
    Takes over from the CSS animations on the water background, so the hero
    keeps moving even when CSS animations are paused by the browser
    (Low Power Mode, "Reduce Motion" hard-stop, etc.).
-   Adds: a slow soft light beam from the top, and a light scroll parallax
-   (bubbles speed up a little while you scroll and settle back after). */
+
+   Motion rules:
+   - the water texture flows in ONE direction only: straight up, constant
+     speed, seamless loop (the tile is a mirrored double, so it repeats with
+     no seam and no jump).
+   - no horizontal movement of the water at all.
+   - bubbles rise upward with a very small sideways wobble.
+   - a soft light beam from the top drifts slowly downward.
+   - light scroll link: bubbles pick up a little speed while scrolling and
+     settle back afterwards. */
 (function () {
   var root = document.querySelector('.hero-bg--water');
   if (!root || !window.requestAnimationFrame) return;
@@ -20,6 +28,35 @@
   layers.forEach(function (l) { l.style.animation = 'none'; });
   if (ray) ray.style.animation = 'none';
 
+  // --- water: seamless upward scroll, measured in pixels of the tile ---
+  var IMG = 'assets/img/water-seamless.jpg';
+  var natW = 620, natH = 2176;
+  var probe = new Image();
+  probe.onload = function () {
+    natW = probe.naturalWidth || natW;
+    natH = probe.naturalHeight || natH;
+    measure();
+  };
+  probe.src = IMG;
+
+  var layerState = layers.map(function (l, i) {
+    l.style.backgroundPosition = 'center top';
+    return { el: l, tile: 0, off: i ? 820 : 0, speed: i ? 26 : 40 }; // px per second, upward
+  });
+
+  function measure() {
+    var vh = window.innerHeight || 800;
+    layerState.forEach(function (s) {
+      var w = s.el.offsetWidth || window.innerWidth * 1.2;
+      s.tile = w * (natH / natW);
+      if (!s.tile || !isFinite(s.tile)) s.tile = vh * 2;
+      s.el.style.height = Math.round(vh + s.tile + 40) + 'px';
+      s.off = s.off % s.tile;
+    });
+  }
+  measure();
+  window.addEventListener('resize', measure);
+
   var bubbles = bubbleEls.map(function (b) {
     var cs = b.style;
     b.style.animation = 'none';
@@ -28,14 +65,14 @@
       el: b,
       dur: dur,
       phase: (num(cs.getPropertyValue('--dl'), 0) / dur) % 1,
-      dx: num(cs.getPropertyValue('--dx'), 12),
+      dx: num(cs.getPropertyValue('--dx'), 12) * 0.6, // very small sideways wobble
       mul: cs.getPropertyValue('--o') ? num(cs.getPropertyValue('--o'), 1) : 1
     };
   });
 
   var reduce = false;
   try { reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  var slow = reduce ? 1.6 : 1;
+  var slow = reduce ? 1.7 : 1;
 
   var visible = true;
   if ('IntersectionObserver' in window) {
@@ -44,7 +81,7 @@
     }, { rootMargin: '120px' }).observe(root);
   }
 
-  // scroll: bubbles pick up a little speed while scrolling, then settle back
+  // light scroll link: a short speed boost while the page is scrolling
   var scrollY = window.pageYOffset || 0;
   var lastScrollY = scrollY;
   var boost = 0;
@@ -53,7 +90,7 @@
     var dy = Math.abs(y - lastScrollY);
     lastScrollY = y;
     scrollY = y;
-    boost = Math.min(1.8, boost + dy / 25);
+    boost = Math.min(1.6, boost + dy / 25);
   }, { passive: true });
 
   var start = null;
@@ -69,31 +106,29 @@
     var t = (now - start) / 1000;
     var vh = window.innerHeight || 800;
 
-    // slow decay of the scroll boost
     boost *= Math.pow(0.94, dt * 60);
     var speed = 1 + boost * 0.9;
     var parallax = scrollY * 0.28;
 
-    // soft light beam from the top
+    // soft light beam: slow downward drift, only a whisper of sideways sway
     if (ray) {
-      var rp = (2 * Math.PI * t) / (19 * slow);
-      var rx = Math.sin(rp) * 9;            // % drift
-      var rsc = 1 + 0.05 * (0.5 - 0.5 * Math.cos(rp * 1.0));
-      var rop = 0.72 + 0.22 * (0.5 + 0.5 * Math.sin(rp + 1.1));
-      ray.style.transform = 'translate3d(' + rx.toFixed(2) + '%,0,0) scale(' + rsc.toFixed(4) + ')';
+      var rp = (2 * Math.PI * t) / (24 * slow);
+      var rx = Math.sin(rp) * 2.5;
+      var ry = (0.5 - 0.5 * Math.cos(rp)) * 3.5;
+      var rsc = 1 + 0.06 * (0.5 - 0.5 * Math.cos(rp));
+      var rop = 0.7 + 0.22 * (0.5 + 0.5 * Math.sin(rp + 1.1));
+      ray.style.transform = 'translate3d(' + rx.toFixed(2) + '%,' + ry.toFixed(2) + '%,0) scale(' + rsc.toFixed(4) + ')';
       ray.style.opacity = rop.toFixed(3);
     }
 
-    for (var i = 0; i < layers.length; i++) {
-      var dur = (i === 0 ? 11 : 14) * slow;
-      var p = 0.5 - 0.5 * Math.cos((2 * Math.PI * t) / dur + (i ? Math.PI : 0));
-      var sc, tx, ty;
-      if (i === 0) { sc = 1.06 + 0.12 * p; tx = -2.2 + 4.6 * p; ty = 1.6 - 4.2 * p; }
-      else { sc = 1.22 - 0.15 * p; tx = 2.4 - 4.8 * p; ty = -1.6 + 3.8 * p; }
-      layers[i].style.transform =
-        'translate3d(' + tx.toFixed(2) + '%,' + ty.toFixed(2) + '%,0) scale(' + sc.toFixed(4) + ')';
+    // water: up only, constant speed, wraps after exactly one tile
+    for (var i = 0; i < layerState.length; i++) {
+      var s = layerState[i];
+      s.off = (s.off + (s.speed / slow) * dt) % s.tile;
+      s.el.style.transform = 'translate3d(0,' + (-s.off).toFixed(1) + 'px,0)';
     }
 
+    // bubbles: always rising
     for (var j = 0; j < bubbles.length; j++) {
       var b = bubbles[j];
       b.phase += (dt * speed) / (b.dur * slow);
@@ -101,14 +136,14 @@
       var q = b.phase;
       var y = -1.04 * vh * q + 0.10 * vh - parallax;
       var x = b.dx * Math.sin(2 * Math.PI * q);
-      var s = 0.8 + 0.35 * q;
+      var sc = 0.8 + 0.35 * q;
       var o;
       if (q < 0.1) o = (q / 0.1) * 0.85;
       else if (q > 0.88) o = 0.5 * (1 - (q - 0.88) / 0.12);
       else o = 0.85 - 0.35 * ((q - 0.1) / 0.78);
       o = o * b.mul;
       b.el.style.transform =
-        'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(3) + ')';
+        'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(1) + 'px,0) scale(' + sc.toFixed(3) + ')';
       b.el.style.opacity = Math.max(0, Math.min(1, o)).toFixed(3);
     }
   }
