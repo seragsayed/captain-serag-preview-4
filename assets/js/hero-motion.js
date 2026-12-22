@@ -10,8 +10,8 @@
    - no horizontal movement of the water at all.
    - bubbles rise upward with a very small sideways wobble.
    - a soft light beam from the top drifts slowly downward.
-   - light scroll link: bubbles pick up a little speed while scrolling and
-     settle back afterwards. */
+   - speed is CONSTANT: nothing reacts to scrolling. The page moving up or
+     down does not speed the water or the bubbles up at all. */
 (function () {
   var root = document.querySelector('.hero-bg--water');
   if (!root || !window.requestAnimationFrame) return;
@@ -85,18 +85,6 @@
     }, { rootMargin: '120px' }).observe(root);
   }
 
-  // light scroll link: a short speed boost while the page is scrolling
-  var scrollY = window.pageYOffset || 0;
-  var lastScrollY = scrollY;
-  var boost = 0;
-  window.addEventListener('scroll', function () {
-    var y = window.pageYOffset || 0;
-    var dy = Math.abs(y - lastScrollY);
-    lastScrollY = y;
-    scrollY = y;
-    boost = Math.min(1.6, boost + dy / 25);
-  }, { passive: true });
-
   var start = null;
   var prev = null;
 
@@ -110,9 +98,9 @@
     var t = (now - start) / 1000;
     var vh = window.innerHeight || 800;
 
-    boost *= Math.pow(0.94, dt * 60);
-    var speed = 1 + boost * 0.9;
-    var parallax = scrollY * 0.28;
+    // constant speed, no scroll reaction of any kind
+    var speed = 1;
+    var parallax = 0;
 
     // soft light beam: slow downward drift, only a whisper of sideways sway
     if (ray) {

@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no">
+<title>فكرة د — مسار البيسين</title>
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
+<link rel="stylesheet" href="lab.css?v=4">
+<style>
+/* ============ D · مسار البيسين (pool lanes) ============ */
+.hvD{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+  overflow:hidden;isolation:isolate;padding-block:76px 0;
+  background:linear-gradient(180deg,#0C3350 0%,#0A2A43 48%,#071E30 100%)}
+
+/* soft light from the surface, right at the top */
+.hvD::before{content:"";position:absolute;inset-block-start:-18%;inset-inline:-20%;height:70%;z-index:-1;
+  background:radial-gradient(60% 55% at 50% 50%,rgba(95,216,236,.20),rgba(0,180,216,.07) 46%,transparent 72%);
+  pointer-events:none}
+
+/* lane field */
+.hvD-lanes{position:absolute;inset:0;z-index:-2;display:flex;pointer-events:none}
+.hvD-lane{position:relative;flex:1 1 0;border-inline-end:1px solid rgba(95,216,236,.16)}
+.hvD-lane:last-child{border-inline-end:0}
+.hvD-lane::after{content:"";position:absolute;inset:0;
+  background:repeating-linear-gradient(to bottom,rgba(160,235,255,.30) 0 14px,rgba(160,235,255,0) 14px 88px);
+  background-position:0 0;animation:laneFlow 24s linear infinite;opacity:.55}
+.hvD-lane:nth-child(2)::after{animation-duration:29s;opacity:.4}
+.hvD-lane:nth-child(3)::after{animation-duration:21s;opacity:.62}
+.hvD-lane:nth-child(4)::after{animation-duration:33s;opacity:.38}
+.hvD-lane:nth-child(5)::after{animation-duration:26s;opacity:.5}
+@keyframes laneFlow{from{background-position-y:0}to{background-position-y:-88px}}
+
+/* a single rope line that carries a slow sheen */
+.hvD-sheen{position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.055) 50%,transparent 58%);
+  animation:sheen 26s linear infinite}
+@keyframes sheen{from{transform:translateY(-18%)}to{transform:translateY(18%)}}
+
+.hvD-inner{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding-inline:22px;gap:2px}
+.hvD-inner h1{font-size:clamp(32px,9.5vw,54px);margin:8px 0 6px;font-weight:900;letter-spacing:-.5px}
+.hvD-inner .lab-sub{max-width:30ch;margin-inline:auto}
+.hvD-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-block-start:16px}
+.hvD .btn-ghost{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.22);color:#fff}
+.hvD-badges{display:flex;flex-direction:column;gap:7px;margin-block-start:22px;align-items:flex-start;
+  text-align:start;font-size:12.5px;color:rgba(255,255,255,.82)}
+.hvD-badges span{display:flex;align-items:center;gap:8px}
+.hvD-badges svg{width:15px;height:15px;stroke:var(--turq-soft);fill:none;stroke-width:2;flex:0 0 auto}
+.hvD-badges em{font-style:normal}
+.hvD-stats{display:flex;flex-wrap:wrap;justify-content:center;gap:9px;margin-block-start:20px}
+.hvD-stats div{display:flex;flex-direction:column;align-items:center;min-width:96px;padding:9px 13px;border-radius:16px;
+  background:rgba(9,36,55,.5);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(9px)}
+.hvD-stats b{font-size:18px;font-weight:900;color:var(--turq-soft);line-height:1.2}
+.hvD-stats span{font-size:11px;color:rgba(255,255,255,.78)}
+.hvD .ticker{margin-block-start:24px}
+@media (prefers-reduced-motion:reduce){
+  .hvD-lane::after{animation-duration:40s}
+  .hvD-sheen{animation-duration:48s}
+}
+</style>
+</head>
+<body class="lab">
+<header class="lab-top">
+  <span class="lab-brand">
+    <span class="mk"><svg viewBox="0 0 24 24"><path d="M2 15c2.2 0 2.2 2 4.4 2s2.2-2 4.4-2 2.2 2 4.4 2 2.2-2 4.4-2"/><path d="M2 19c2.2 0 2.2 2 4.4 2s2.2-2 4.4-2 2.2 2 4.4 2 2.2-2 4.4-2"/><path d="M12 3.5 15 9H9l3-5.5Z"/></svg></span>
+    <span data-ar="كابتن سراج" data-en="Captain Serag">كابتن سراج</span>
+  </span>
+  <button class="lab-lang" id="langBtn" type="button">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 3 2.6 15 0 18M12 3c-2.6 3-2.6 15 0 18"/></svg>
+    <span id="langTxt">EN</span>
+  </button>
+</header>
+
+<section class="hvD">
+  <div class="hvD-lanes" aria-hidden="true">
+    <span class="hvD-lane"></span>
+    <span class="hvD-lane"></span>
+    <span class="hvD-lane"></span>
+    <span class="hvD-lane"></span>
+    <span class="hvD-lane"></span>
+  </div>
+  <span class="hvD-sheen" aria-hidden="true"></span>
+
+  <div class="hvD-inner">
+    <span class="kicker" data-ar="مدرب سباحة معتمد · الكويت" data-en="Certified swimming coach · Kuwait">مدرب سباحة معتمد · الكويت</span>
+    <h1 data-ar="كابتن سراج" data-en="Captain Serag">كابتن سراج</h1>
+    <p class="lab-sub" data-ar="من أول غطسة لسباحة واثقة. براعم، الفرق (قطاع البطولة)، كبار، وتصحيح تكنيك." data-en="From the first splash to confident swimming. Kids, squads (competitive track), adults and stroke correction.">من أول غطسة لسباحة واثقة. براعم، الفرق (قطاع البطولة)، كبار، وتصحيح تكنيك.</p>
+
+    <div class="hvD-actions">
+      <a class="btn btn-primary" href="https://wa.me/201055937072?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%D9%8A%D9%83%D9%85%20%D9%8A%D8%A7%20%D9%83%D8%A7%D8%A8%D8%AA%D9%86%D8%8C%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%AD%D8%AC%D8%B2%20%D8%AD%D8%B5%D8%A9%20%D8%B3%D8%A8%D8%A7%D8%AD%D8%A9" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z"/></svg>
+        <span data-ar="احجز حصة على واتساب" data-en="Book a session on WhatsApp">احجز حصة على واتساب</span>
+      </a>
+      <a class="btn btn-ghost" href="../index.html#series">
+        <span data-ar="شوف سلسلة صحّحلي" data-en="Watch the Sahahly series">شوف سلسلة صحّحلي</span>
+      </a>
+    </div>
+
+    <div class="hvD-stats">
+      <div><b data-ar="٢٠١٩" data-en="2019">٢٠١٩</b><span data-ar="بدأ التدريب" data-en="coaching since">بدأ التدريب</span></div>
+      <div><b data-ar="٧" data-en="7">٧</b><span data-ar="شهادات معتمدة" data-en="certificates">شهادات معتمدة</span></div>
+      <div><b data-ar="٤" data-en="4">٤</b><span data-ar="برامج تدريب" data-en="programs">برامج تدريب</span></div>
+    </div>
+
+    <div class="hvD-badges">
+      <span><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><em data-ar="معتمد من الاتحاد الدولي للغوص والإنقاذ" data-en="Certified by the International Diving &amp; Rescue Federation">معتمد من الاتحاد الدولي للغوص والإنقاذ</em></span>
+      <span><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><em data-ar="معتمد من الاتحاد المصري للغوص والإنقاذ" data-en="Certified by the Egyptian Diving &amp; Rescue Federation">معتمد من الاتحاد المصري للغوص والإنقاذ</em></span>
+      <span><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg><em data-ar="الكويت" data-en="Kuwait">الكويت</em></span>
+    </div>
+  </div>
+
+  <div class="ticker">
+    <div class="ticker-track">
+      <span data-ar="معتمد من الاتحاد الدولي للغوص والإنقاذ" data-en="International Diving & Rescue Federation">معتمد من الاتحاد الدولي للغوص والإنقاذ</span>
+      <span data-ar="٧ سنين تدريب" data-en="7 years coaching">٧ سنين تدريب</span>
+      <span data-ar="النادي الأهلي المصري" data-en="Al Ahly Egyptian Club">النادي الأهلي المصري</span>
+      <span data-ar="أكاديمية تايتنز · الكويت" data-en="Titans Academy · Kuwait">أكاديمية تايتنز · الكويت</span>
+      <span data-ar="أكاديمية مانشستر الكويتية" data-en="Manchester Kuwait Academy">أكاديمية مانشستر الكويتية</span>
+      <span data-ar="٧ شهادات معتمدة" data-en="7 certificates">٧ شهادات معتمدة</span>
+      <span data-ar="معتمد من الاتحاد الدولي للغوص والإنقاذ" data-en="International Diving & Rescue Federation">معتمد من الاتحاد الدولي للغوص والإنقاذ</span>
+      <span data-ar="٧ سنين تدريب" data-en="7 years coaching">٧ سنين تدريب</span>
+      <span data-ar="النادي الأهلي المصري" data-en="Al Ahly Egyptian Club">النادي الأهلي المصري</span>
+      <span data-ar="أكاديمية تايتنز · الكويت" data-en="Titans Academy · Kuwait">أكاديمية تايتنز · الكويت</span>
+      <span data-ar="أكاديمية مانشستر الكويتية" data-en="Manchester Kuwait Academy">أكاديمية مانشستر الكويتية</span>
+      <span data-ar="٧ شهادات معتمدة" data-en="7 certificates">٧ شهادات معتمدة</span>
+    </div>
+  </div>
+</section>
+
+<script>
+(function(){
+  var en=false, btn=document.getElementById('langBtn'), txt=document.getElementById('langTxt');
+  btn.addEventListener('click',function(){
+    en=!en;
+    document.documentElement.lang = en?'en':'ar';
+    document.documentElement.dir = en?'ltr':'rtl';
+    document.querySelectorAll('[data-ar]').forEach(function(el){
+      el.textContent = el.getAttribute(en?'data-en':'data-ar');
+    });
+    txt.textContent = en?'عربي':'EN';
+  });
+})();
+</script>
+</body>
+</html>
